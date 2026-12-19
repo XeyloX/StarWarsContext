@@ -1,0 +1,202 @@
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" prefix(tw);
+
+
+:root {
+  --sw-black: #121212;
+  --sw-dark-gray: #1E1E1E;
+  --sw-yellow: #FFE81F;
+  --sw-text: #E0E0E0;
+  --sw-text-dim: #A0A0A0;
+  --sw-red: #FF4444;
+  --sw-blue: #4488FF;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--sw-black);
+  color: var(--sw-text);
+  line-height: 1.6;
+  direction: rtl;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+nav {
+  background-color: var(--sw-dark-gray);
+  padding: 1rem 0;
+  border-bottom: 2px solid #333;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.nav-link {
+  color: var(--sw-text-dim);
+  text-decoration: none;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+}
+
+.nav-link:hover {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.nav-link.active {
+  color: var(--sw-black);
+  background-color: var(--sw-yellow);
+  box-shadow: 0 0 10px rgba(255, 232, 31, 0.4);
+}
+
+h1, h2, h3 {
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+h1 {
+  color: var(--sw-yellow);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+p {
+  color: var(--sw-text-dim);
+  margin-bottom: 1.5rem;
+}
+
+.characters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+  padding: 1rem 0;
+}
+
+.character-card {
+  background-color: var(--sw-dark-gray);
+  padding: 1.5rem;
+  border-radius: 8px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--sw-text);
+  border: 1px solid #333;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  display: block;
+}
+
+.character-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--sw-yellow);
+}
+
+.characters-grid .character-card img {
+  @apply tw:w-full tw:h-56 tw:rounded-lg tw:object-cover tw:object-top tw:mb-3;
+}
+
+.character-card h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.details-card {
+  background-color: var(--sw-dark-gray);
+  max-width: 500px;
+  margin: 3rem auto;
+  padding: 2.5rem;
+  border-radius: 12px;
+  border: 1px solid #333;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  text-align: center;
+}
+
+.details-role {
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #444;
+  padding-bottom: 1rem;
+  display: inline-block;
+}
+
+.side-badge {
+  font-weight: bold;
+  font-size: 1.5rem;
+  display: block;
+  margin-bottom: 2rem;
+}
+
+.side-light { color: var(--sw-blue); text-shadow: 0 0 10px rgba(68, 136, 255, 0.3); }
+.side-dark { color: var(--sw-red); text-shadow: 0 0 10px rgba(255, 68, 68, 0.3); }
+
+.back-btn {
+  display: inline-block;
+  color: var(--sw-black);
+  background-color: var(--sw-text);
+  padding: 0.8rem 1.5rem;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+.back-btn:hover {
+  background-color: var(--sw-yellow);
+}
+
+.not-found-container {
+  text-align: center;
+  margin-top: 4rem;
+}
+.not-found-container h2 {
+  font-size: 3rem;
+  color: var(--sw-red);
+}
+.details-card > img {
+  @apply tw:block tw:mx-auto tw:mb-5 tw:rounded-lg tw:max-w-full tw:object-contain;
+  max-height: 340px;
+  background: var(--sw-black);
+}
+.details-card p {
+  margin-bottom: .45rem;
+  color: var(--sw-text);
+}
+.details-card ul {
+  @apply tw:flex tw:flex-wrap tw:justify-center tw:gap-2;
+  list-style: none;
+  margin: 1.25rem 0 1.75rem;
+  direction: ltr;
+}
+.details-card li {
+  @apply tw:rounded-full tw:px-3 tw:py-1 tw:text-sm;
+  background: var(--sw-black);
+  border: 1px solid #444;
+  overflow-wrap: anywhere;
+}
+.details-card:has(.side-dark) { border-top: 3px solid var(--sw-red); }
+.details-card:has(.side-light) { border-top: 3px solid var(--sw-blue); }
+@media (max-width: 600px) {
+  .details-card { margin: 1rem auto; padding: 1rem; }
+  .details-card h1 { font-size: 1.5rem; overflow-wrap: anywhere; }
+  .characters-grid { grid-template-columns: minmax(0, 1fr); }
+  nav { gap: 0; }
+}

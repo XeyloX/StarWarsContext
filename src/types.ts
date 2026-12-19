@@ -1,0 +1,23 @@
+export type Character = {
+    id: number;
+    name: string;
+    height: string;
+    mass: number;
+    gender: string;
+    homeworld: string;
+    wiki: string;
+    image: string;
+    born: string;
+    bornLocation: string;
+    died: number;
+    diedLocation: string;
+    species: string;
+    hairColor: string;
+    eyeColor: string;
+    skinColor: string;
+    cybernetics: string;
+    affiliations: string[];
+    masters: string[];
+    apprentices: string[];
+    formerAffiliations: string[];
+};
